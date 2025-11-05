@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Result</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  text-align: center;
+  padding-top: 100px;
+  color: white;
+}
+.container {
+  background: rgba(255,255,255,0.1);
+  padding: 40px;
+  border-radius: 20px;
+  display: inline-block;
+}
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #0072ff;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Quiz Completed!</h1>
+    <h2 id="scoreText"></h2>
+    <button onclick="restart()">Play Again 🔁</button>
+  </div>
+
+  <script>
+    const score = localStorage.getItem("score");
+    if (score === null) {
+      document.getElementById("scoreText").innerHTML = "No score found!";
+    } else {
+      document.getElementById("scoreText").innerHTML = "Your Score: " + score + "/10";
+    }
+
+    function restart() {
+      localStorage.removeItem("score");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

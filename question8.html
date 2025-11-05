@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Simple Quiz - Q8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .container {
+      background: white;
+      display: inline-block;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 { color: #333; }
+
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 10px 20px;
+      width: 220px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover:not(:disabled) { background-color: #45a049; }
+    button:disabled { opacity: 0.7; cursor: not-allowed; }
+    .next { background-color: #2980B9; }
+    .next:hover { background-color: #1F618D; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🧠 Quiz Game</h1>
+    <p><b>Q8:</b> In Git, which command is used to upload your local repository to GitHub?</p>
+
+    <button onclick="checkAnswer(this,true)">git push</button>
+    <button onclick="checkAnswer(this,false)">git pull</button>
+    <button onclick="checkAnswer(this,false)">git commit</button>
+    <button onclick="checkAnswer(this,false)">git clone</button>
+
+    <br>
+    <button class="next" onclick="nextQuestion()">Next Question ➡</button>
+  </div>
+
+  <script>
+    let score = parseInt(localStorage.getItem("score")) || 0;
+
+    function checkAnswer(button, correct) {
+      const buttons = document.querySelectorAll(".container button:not(.next)");
+      buttons.forEach(b => b.disabled = true);
+
+      if (correct) {
+        button.style.backgroundColor = "green";
+        score++;
+      } else {
+        button.style.backgroundColor = "red";
+      }
+    }
+
+    function nextQuestion() {
+      localStorage.setItem("score", score);
+      window.location.href = "question9.html";
+    }
+  </script>
+</body>
+
+</html>
+
+
